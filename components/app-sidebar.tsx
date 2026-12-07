@@ -14,16 +14,14 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar"
 
-// Child компонентуудын props-оос төрлийг нь гаргаж авна.
-// Ингэснээр NavMain гэх мэтийн төрөл өөрчлөгдөхөд энд автоматаар дагана.
+// Sidebar-д харуулах бүх утга. Layout бүр (Merchant, System) өөрийн утгыг өгнө.
 export type AppSidebarData = {
   user: React.ComponentProps<typeof NavUser>["user"]
   teams: React.ComponentProps<typeof TeamSwitcher>["teams"]
   navMain: React.ComponentProps<typeof NavMain>["items"]
-  projects: React.ComponentProps<typeof NavProjects>["projects"]
+  projects?: React.ComponentProps<typeof NavProjects>["projects"]
 }
 
-// Sidebar-ийн бүх props (side, variant, className ...) + өөрийн data.
 export type AppSidebarProps = React.ComponentProps<typeof Sidebar> & {
   data: AppSidebarData
 }
@@ -36,7 +34,7 @@ export function AppSidebar({ data, ...props }: AppSidebarProps) {
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={data.navMain} />
-        <NavProjects projects={data.projects} />
+        {data.projects && <NavProjects projects={data.projects} />}
       </SidebarContent>
       <SidebarFooter>
         <NavUser user={data.user} />
