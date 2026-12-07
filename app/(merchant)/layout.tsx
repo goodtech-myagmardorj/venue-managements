@@ -1,5 +1,5 @@
 import { AppSidebar } from "@/components/app-sidebar"
-import MerchantHeader from "@/components/merchant-header"
+import AppHeader from "@/components/app-header"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { PropsWithChildren } from "react"
 
@@ -8,7 +8,7 @@ export default function MerchantLayout({ children }: PropsWithChildren) {
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-        <MerchantHeader />
+        <AppHeader />
         <div className="flex flex-1">{children}</div>
       </SidebarInset>
     </SidebarProvider>
