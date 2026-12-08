@@ -1,12 +1,6 @@
-export default function DashboardPage() {
-  return (
-    <div>
-      <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-        <div className="aspect-video rounded-xl bg-muted/50" />
-        <div className="aspect-video rounded-xl bg-muted/50" />
-        <div className="aspect-video rounded-xl bg-muted/50" />
-      </div>
-      <div className="min-h-screen flex-1 rounded-xl bg-muted/50 md:min-h-min" />
-    </div>
-  )
+import { redirect } from "next/navigation"
+
+// Хуучин эсвэл богино хаягийг хянах самбар руу шилжүүлнэ.
+export default function OldDashboardPage() {
+  redirect("/merchant/dashboard")
 }

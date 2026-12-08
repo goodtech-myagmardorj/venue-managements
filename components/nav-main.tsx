@@ -1,5 +1,10 @@
 "use client"
 
+import { useState } from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { ChevronRightIcon } from "lucide-react"
+
 import {
   Collapsible,
   CollapsibleContent,
@@ -15,53 +20,104 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar"
-import { ChevronRightIcon } from "lucide-react"
 
-export function NavMain({
-  items,
-}: {
-  items: {
-    title: string
-    url: string
-    icon?: React.ReactNode
-    isActive?: boolean
-    items?: {
-      title: string
-      url: string
-    }[]
-  }[]
-}) {
+// Цэсний нэг мөр.
+// permission = хэрэглэгчийн role-ийн эрх, feature = merchant-ийн багцад орсон боломж.
+// Одоохондоо зөвхөн өгөгдөлд хадгална. Auth бэлэн болохоор энэ хоёроор цэсийг шүүнэ.
+export type NavSubItem = {
+  key: string
+  title: string
+  url: string
+  permission?: string
+  feature?: string
+}
+
+// Дээд түвшний цэс. `items` байвал задардаг бүлэг, байхгүй бол шууд линк.
+export type NavItem = {
+  key: string
+  title: string
+  url?: string
+  icon?: React.ReactNode
+  permission?: string
+  feature?: string
+  items?: NavSubItem[]
+}
+
+export function NavMain({ items }: { items: NavItem[] }) {
+  const pathname = usePathname()
+
+  // Одоогийн хуудас аль бүлэгт байна
+  const activeKey = items.find((item) =>
+    item.items?.some((sub) => sub.url === pathname)
+  )?.key
+
+  // Нээлттэй бүлгүүд. Controlled state: хэрэглэгч өөрөө нээж хаана,
+  // хуудас солигдоход идэвхтэй бүлэг нэмэгдэж нээгдэнэ (бусдыг хаахгүй).
+  const [openKeys, setOpenKeys] = useState<string[]>(
+    activeKey ? [activeKey] : []
+  )
+  const [prevActiveKey, setPrevActiveKey] = useState(activeKey)
+  if (activeKey !== prevActiveKey) {
+    setPrevActiveKey(activeKey)
+    if (activeKey && !openKeys.includes(activeKey)) {
+      setOpenKeys([...openKeys, activeKey])
+    }
+  }
+
+  function toggle(key: string, open: boolean) {
+    setOpenKeys((keys) =>
+      open ? [...keys, key] : keys.filter((k) => k !== key)
+    )
+  }
+
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Platform</SidebarGroupLabel>
+      <SidebarGroupLabel>Цэс</SidebarGroupLabel>
       <SidebarMenu>
-        {items.map((item) => (
-          <Collapsible
-            key={item.title}
-            defaultOpen={item.isActive}
-            className="group/collapsible"
-            render={<SidebarMenuItem />}
-          >
-            <CollapsibleTrigger
-              render={<SidebarMenuButton tooltip={item.title} />}
+        {items.map((item) =>
+          item.items?.length ? (
+            <Collapsible
+              key={item.key}
+              open={openKeys.includes(item.key)}
+              onOpenChange={(open) => toggle(item.key, open)}
+              className="group/collapsible"
+              render={<SidebarMenuItem />}
             >
-              {item.icon}
-              <span>{item.title}</span>
-              <ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-open/collapsible:rotate-90" />
-            </CollapsibleTrigger>
-            <CollapsibleContent>
-              <SidebarMenuSub>
-                {item.items?.map((subItem) => (
-                  <SidebarMenuSubItem key={subItem.title}>
-                    <SidebarMenuSubButton render={<a href={subItem.url} />}>
-                      <span>{subItem.title}</span>
-                    </SidebarMenuSubButton>
-                  </SidebarMenuSubItem>
-                ))}
-              </SidebarMenuSub>
-            </CollapsibleContent>
-          </Collapsible>
-        ))}
+              <CollapsibleTrigger
+                render={<SidebarMenuButton tooltip={item.title} />}
+              >
+                {item.icon}
+                <span>{item.title}</span>
+                <ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-open/collapsible:rotate-90" />
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <SidebarMenuSub>
+                  {item.items.map((sub) => (
+                    <SidebarMenuSubItem key={sub.key}>
+                      <SidebarMenuSubButton
+                        isActive={sub.url === pathname}
+                        render={<Link href={sub.url} />}
+                      >
+                        <span>{sub.title}</span>
+                      </SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
+                  ))}
+                </SidebarMenuSub>
+              </CollapsibleContent>
+            </Collapsible>
+          ) : (
+            <SidebarMenuItem key={item.key}>
+              <SidebarMenuButton
+                tooltip={item.title}
+                isActive={item.url === pathname}
+                render={<Link href={item.url ?? "#"} />}
+              >
+                {item.icon}
+                <span>{item.title}</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          )
+        )}
       </SidebarMenu>
     </SidebarGroup>
   )
