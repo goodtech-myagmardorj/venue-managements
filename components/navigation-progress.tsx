@@ -1,18 +1,14 @@
 "use client"
 
-import { Suspense, useEffect, useMemo, useRef, useState } from "react"
-import {
-  usePathname,
-  useRouter as useNextRouter,
-  useSearchParams,
-} from "next/navigation"
+import { Suspense, useEffect, useRef, useState } from "react"
+import { usePathname, useSearchParams } from "next/navigation"
 
 // Хуудас солигдох үед дээд талд гарах нимгэн progress bar.
 // next-nprogress-bar сангийн оронд өөрсдөө бичсэн хувилбар.
 //
 // Next.js App Router-т "route change" event байхгүй. Тиймээс:
 // - Эхлэх: <a>/<Link> дээр дарах, browser-ийн back/forward (popstate),
-//   эсвэл доорх useRouter()-ийн push/replace.
+//   эсвэл кодоос router.push/replace (next/navigation-ийн ердийн useRouter).
 // - Дуусах: pathname эсвэл search params өөрчлөгдөх, эсвэл Next
 //   history.pushState дуудах (шинэ хуудас commit болсон).
 
@@ -32,25 +28,35 @@ function isSamePage(href: string) {
   )
 }
 
-// next/navigation-ийн useRouter-ийн оронд үүнийг ашиглавал
-// router.push/replace дээр ч progress bar гарна.
-export function useRouter() {
-  const router = useNextRouter()
-  return useMemo(
-    () => ({
-      ...router,
-      push: (...args: Parameters<typeof router.push>) => {
-        if (!isSamePage(args[0])) startNavigationProgress()
-        router.push(...args)
-      },
-      replace: (...args: Parameters<typeof router.replace>) => {
-        if (!isSamePage(args[0])) startNavigationProgress()
-        router.replace(...args)
-      },
-    }),
-    [router]
-  )
+// next/navigation-ийн useRouter() нь нэг дундын router объектоос push/replace-ийг
+// анх render хийх үед хуулж авдаг. Тэр объект window.next.router дээр байдаг.
+// Тиймээс client component-ууд render хийгдэхээс өмнө (энэ модуль ачаалагдах үед)
+// push/replace-ийг ороож өгвөл ердийн router.push дээр ч bar гарна.
+// Анхаар: window.next.router нь Next-ийн дотоод объект. Next шинэчлэхэд шалгах.
+type RouterMethod = (href: string, options?: object) => void
+type PatchableRouter = {
+  push: RouterMethod
+  replace: RouterMethod
+  __navigationProgress?: boolean
 }
+
+function patchNextRouter() {
+  const router = (window as unknown as { next?: { router?: PatchableRouter } })
+    .next?.router
+  if (!router || router.__navigationProgress) return
+  const { push, replace } = router
+  router.push = (href, options) => {
+    if (!isSamePage(href)) startNavigationProgress()
+    push(href, options)
+  }
+  router.replace = (href, options) => {
+    if (!isSamePage(href)) startNavigationProgress()
+    replace(href, options)
+  }
+  router.__navigationProgress = true
+}
+
+if (typeof window !== "undefined") patchNextRouter()
 
 const SHOW_DELAY = 120 // ms. Үүнээс хурдан ачаалагдвал bar огт харагдахгүй
 const TRICKLE_INTERVAL = 300
@@ -139,8 +145,10 @@ function ProgressBar() {
     // Next шинэ хуудсаа commit хийхдээ pushState дууддаг.
     // Ижил URL руу redirect хийх үед pathname өөрчлөгдөхгүй тул үүгээр барина.
     const { pushState } = window.history
+    // Next үүнийг useInsertionEffect дотор дууддаг. Тэнд state өөрчилж
+    // болохгүй тул done()-г дараагийн tick рүү хойшлуулна.
     window.history.pushState = function (...args) {
-      done()
+      setTimeout(done)
       return pushState.apply(this, args)
     }
 
