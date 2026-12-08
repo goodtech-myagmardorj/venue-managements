@@ -19,7 +19,16 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
+  useSidebar,
 } from "@/components/ui/sidebar"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 // Цэсний нэг мөр.
 // permission = хэрэглэгчийн role-ийн эрх, feature = merchant-ийн багцад орсон боломж.
@@ -45,6 +54,9 @@ export type NavItem = {
 
 export function NavMain({ items }: { items: NavItem[] }) {
   const pathname = usePathname()
+  const { state, isMobile } = useSidebar()
+  // Зөвхөн icon болж эвхэгдсэн (desktop) үе
+  const collapsed = state === "collapsed" && !isMobile
 
   // Одоогийн хуудас аль бүлэгт байна
   const activeKey = items.find((item) =>
@@ -75,7 +87,42 @@ export function NavMain({ items }: { items: NavItem[] }) {
       <SidebarGroupLabel>Цэс</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) =>
-          item.items?.length ? (
+          item.items?.length && collapsed ? (
+            // Sidebar эвхэгдсэн үед дэд цэс нуугддаг тул хажуу тийш нээгдэх цэсээр харуулна
+            <SidebarMenuItem key={item.key}>
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={
+                    <SidebarMenuButton isActive={item.key === activeKey} />
+                  }
+                >
+                  {item.icon}
+                  <span>{item.title}</span>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  className="min-w-48"
+                  side="right"
+                  align="start"
+                  sideOffset={4}
+                >
+                  <DropdownMenuGroup>
+                    <DropdownMenuLabel>{item.title}</DropdownMenuLabel>
+                    {item.items.map((sub) => (
+                      <DropdownMenuItem
+                        key={sub.key}
+                        className={
+                          sub.url === pathname ? "font-medium" : undefined
+                        }
+                        render={<Link href={sub.url} />}
+                      >
+                        {sub.title}
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuGroup>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </SidebarMenuItem>
+          ) : item.items?.length ? (
             <Collapsible
               key={item.key}
               open={openKeys.includes(item.key)}
@@ -84,7 +131,13 @@ export function NavMain({ items }: { items: NavItem[] }) {
               render={<SidebarMenuItem />}
             >
               <CollapsibleTrigger
-                render={<SidebarMenuButton tooltip={item.title} />}
+                render={
+                  <SidebarMenuButton
+                    tooltip={item.title}
+                    // Идэвхтэй хуудас энэ бүлэгт байвал бүлэг бүхэлдээ тодорно
+                    isActive={item.key === activeKey}
+                  />
+                }
               >
                 {item.icon}
                 <span>{item.title}</span>
