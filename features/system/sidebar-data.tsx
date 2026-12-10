@@ -4,6 +4,7 @@ import {
   Building2Icon,
   CalendarSearchIcon,
   ChartColumnIcon,
+  CoinsIcon,
   CreditCardIcon,
   GlobeIcon,
   KeyRoundIcon,
@@ -104,6 +105,33 @@ export const systemSidebarData: AppSidebarData = {
           key: "billing.invoices",
           title: "Нэхэмжлэл",
           url: "/admin/billing/invoices",
+        },
+      ],
+    },
+    {
+      key: "credits",
+      title: "Оноо ба кредит",
+      icon: <CoinsIcon />,
+      items: [
+        {
+          key: "credits.overview",
+          title: "Тойм",
+          url: "/admin/credits/overview",
+        },
+        {
+          key: "credits.ledger",
+          title: "Гүйлгээний түүх",
+          url: "/admin/credits/ledger",
+        },
+        {
+          key: "credits.adjustments",
+          title: "Гараар засвар",
+          url: "/admin/credits/adjustments",
+        },
+        {
+          key: "credits.policies",
+          title: "Бодлого, хязгаар",
+          url: "/admin/credits/policies",
         },
       ],
     },

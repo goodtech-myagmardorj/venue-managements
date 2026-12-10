@@ -3,6 +3,7 @@ import {
   BellIcon,
   CalendarCheckIcon,
   ChartColumnIcon,
+  CoinsIcon,
   GlobeIcon,
   KeyRoundIcon,
   LayoutDashboardIcon,
@@ -194,6 +195,45 @@ export const merchantSidebarData: AppSidebarData = {
           key: "promotions.campaigns",
           title: "Campaign",
           url: "/merchant/promotions/campaigns",
+        },
+      ],
+    },
+    {
+      key: "loyalty",
+      title: "Оноо ба кредит",
+      icon: <CoinsIcon />,
+      permission: "loyalty.manage",
+      feature: "loyalty",
+      items: [
+        {
+          key: "loyalty.rules",
+          title: "Онооны дүрэм",
+          url: "/merchant/loyalty/rules",
+        },
+        {
+          key: "loyalty.tiers",
+          title: "Гишүүнчлэлийн түвшин",
+          url: "/merchant/loyalty/tiers",
+        },
+        {
+          key: "loyalty.gift-cards",
+          title: "Бэлгийн карт",
+          url: "/merchant/loyalty/gift-cards",
+        },
+        {
+          key: "loyalty.passes",
+          title: "Урьдчилсан багц, тасалбар",
+          url: "/merchant/loyalty/passes",
+        },
+        {
+          key: "loyalty.ledger",
+          title: "Гүйлгээний түүх",
+          url: "/merchant/loyalty/ledger",
+        },
+        {
+          key: "loyalty.settings",
+          title: "Тохиргоо",
+          url: "/merchant/loyalty/settings",
         },
       ],
     },
