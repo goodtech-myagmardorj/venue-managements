@@ -1,0 +1,5 @@
+/* Theme, Tailwind тохиргоо packages/ui дотор. Зөвхөн энэ апп-д хамаарах CSS-ийг доор бичнэ. */
+@import "@venue/ui/globals.css";
+
+/* packages/shell доторх class-уудыг Tailwind-д харуулна */
+@source "../../../packages/shell/src";

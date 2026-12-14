@@ -11,11 +11,14 @@
     "typescript",
     "typescriptreact"
   ],
-  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.tsdk": "apps/merchant/node_modules/typescript/lib",
   "typescript.enablePromptUseWorkspaceTsdk": true,
   "typescript.preferences.importModuleSpecifier": "non-relative",
-  "tailwindCSS.experimental.configFile": "app/globals.css",
-  "tailwindCSS.classFunctions": ["cn", "cva"],
+  "tailwindCSS.experimental.configFile": "packages/ui/src/styles/globals.css",
+  "tailwindCSS.classFunctions": [
+    "cn",
+    "cva"
+  ],
   "files.associations": {
     "*.css": "tailwindcss"
   },
@@ -27,5 +30,10 @@
     "**/.next": true,
     "**/pnpm-lock.yaml": true,
     "**/package-lock.json": true
-  }
+  },
+  "eslint.workingDirectories": [
+    {
+      "mode": "auto"
+    }
+  ]
 }
