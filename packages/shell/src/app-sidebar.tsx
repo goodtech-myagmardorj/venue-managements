@@ -2,10 +2,9 @@
 
 import * as React from "react"
 
-import { NavMain } from "@venue/shell/nav-main"
-import { NavProjects } from "@venue/shell/nav-projects"
-import { NavUser, type NavUserMenu } from "@venue/shell/nav-user"
-import { TeamSwitcher } from "@venue/shell/team-switcher"
+import { NavMain } from "./nav-main"
+import { NavUser, type NavUserMenu } from "./nav-user"
+import { TeamSwitcher } from "./team-switcher"
 import {
   Sidebar,
   SidebarContent,
@@ -21,7 +20,6 @@ export type AppSidebarData = {
   userMenu: NavUserMenu
   teams: React.ComponentProps<typeof TeamSwitcher>["teams"]
   navMain: React.ComponentProps<typeof NavMain>["items"]
-  projects?: React.ComponentProps<typeof NavProjects>["projects"]
 }
 
 export type AppSidebarProps = React.ComponentProps<typeof Sidebar> & {
@@ -36,7 +34,6 @@ export function AppSidebar({ data, ...props }: AppSidebarProps) {
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={data.navMain} />
-        {data.projects && <NavProjects projects={data.projects} />}
       </SidebarContent>
       <SidebarFooter>
         <NavUser user={data.user} menu={data.userMenu} />
