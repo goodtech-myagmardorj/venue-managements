@@ -33,5 +33,17 @@ shadcn component нэмэх (бүх апп-д хуваалцагдана):
 
 ## Railway
 
-Service бүр repo-ийн root-оос build хийнэ (Root Directory хоосон).
-Service бүрийн "Config file path": `/apps/<app>/railway.json`.
+Тохиргоо Railway-ийн UI дээр, service бүрийн Settings-д байна (railway.json ашиглахгүй,
+Railway "Config as Code"-ийг 2027-01-01-нд зогсооно). Service бүр repo-ийн root-оос build хийнэ.
+
+| Тохиргоо | merchant | admin |
+| --- | --- | --- |
+| Root Directory | хоосон | хоосон |
+| Build Command | `pnpm --filter @venue/merchant build` | `pnpm --filter @venue/admin build` |
+| Start Command | `pnpm --filter @venue/merchant start` | `pnpm --filter @venue/admin start` |
+| Watch Paths | `/apps/merchant/**` + доорх | `/apps/admin/**` + доорх |
+
+Watch Paths-д бүх service дээр нэмэх: `/packages/**`, `/package.json`, `/pnpm-lock.yaml`,
+`/pnpm-workspace.yaml`, `/tsconfig.base.json`.
+
+sites, api-д service үүсгэхдээ мөн адил, зөвхөн нэрийг нь солино (api: Healthcheck Path `/health`).
