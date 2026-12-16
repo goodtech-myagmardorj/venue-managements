@@ -105,7 +105,7 @@ export function BookingCalendarExample() {
 
   return (
     <EventCalendar
-      className="h-[calc(100svh-11rem)] min-h-[560px] w-full"
+      className="h-[calc(100svh-11rem)] min-h-140 w-full"
       events={bookings}
       onEventsChange={setBookings}
       resources={TABLES}

@@ -174,7 +174,7 @@ export function BookingAgendaExample() {
       </div>
 
       <EventCalendar<BookingData>
-        className="h-[calc(100svh-14rem)] min-h-[560px] w-full"
+        className="h-[calc(100svh-14rem)] min-h-140 w-full"
         events={visibleBookings}
         loading={loading}
         defaultView="agenda"

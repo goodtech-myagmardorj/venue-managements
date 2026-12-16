@@ -185,7 +185,7 @@ export function VenueScheduleExample() {
       </p>
 
       <EventCalendar
-        className="h-[calc(100svh-16rem)] min-h-[560px] w-full"
+        className="h-[calc(100svh-16rem)] min-h-140 w-full"
         events={events}
         onEventsChange={setEvents}
         defaultView="month"

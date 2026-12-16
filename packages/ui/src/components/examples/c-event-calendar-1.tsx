@@ -539,7 +539,7 @@ export function Pattern() {
             eventTooltip={settings.eventTooltip}
             showDayAddButton={settings.showDayAddButton}
             offDays
-            className="h-[640px] w-full"
+            className="h-160 w-full"
           >
             <div className="flex flex-wrap items-center gap-2 pe-2">
               <EventCalendarNav className="min-w-0 flex-1" />

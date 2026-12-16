@@ -186,7 +186,7 @@ export function Pattern() {
             // drag to reschedule a project, resize the edge to change how many
             // days it spans; slot-drag creation stays off (it's a chip showcase)
             interactions={{ drag: true, resize: true, selectSlot: false }}
-            className="h-[640px] w-full"
+            className="h-160 w-full"
           >
             <div className="flex flex-wrap items-center gap-2 pe-2">
               <EventCalendarNav

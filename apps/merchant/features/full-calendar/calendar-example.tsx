@@ -18,7 +18,7 @@ import { Spinner } from "@venue/ui/components/spinner"
 // Жишээнүүд "өнөөдөр"-өөс хамаарсан дататай тул зөвхөн браузер дээр зурна (ssr: false).
 // Ингэснээр server, браузерын цагийн бүсийн зөрүүнээс hydration алдаа гарахгүй.
 const loading = () => (
-  <div className="flex h-[640px] items-center justify-center">
+  <div className="flex h-160 items-center justify-center">
     <Spinner />
   </div>
 )
