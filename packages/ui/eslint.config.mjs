@@ -13,6 +13,17 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  {
+    // ReUI-аас суулгасан бэлэн код. Гараар засвал дараагийн шинэчлэлтээр дарагдах тул
+    // зөвхөн энэ хавтсанд, зөвхөн доорх дүрмүүдийг унтраав.
+    files: ["src/components/reui/**/*.{ts,tsx}"],
+    rules: {
+      "react-hooks/refs": "off",
+      "react-hooks/purity": "off",
+      "react-hooks/set-state-in-effect": "off",
+      "@typescript-eslint/no-unused-vars": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;
