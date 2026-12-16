@@ -12,7 +12,11 @@ import {
   SunIcon,
 } from "lucide-react"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@venue/ui/components/avatar"
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@venue/ui/components/avatar"
 import { Badge } from "@venue/ui/components/badge"
 import {
   DropdownMenu,
