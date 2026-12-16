@@ -10,7 +10,7 @@ apps/
   api/       NestJS API (port 4000, одоогоор зөвхөн GET /health)
 packages/
   ui/        shadcn component, theme (globals.css), hooks, cn  -> @venue/ui
-  shell/     sidebar, header, nav, login/signup form, ComingSoon -> @venue/shell
+  shell/     sidebar, header, nav, auth (login, signup), ComingSoon -> @venue/shell
 tsconfig.base.json  бүх апп, package-ийн нийтлэг TS тохиргоо
 ```
 

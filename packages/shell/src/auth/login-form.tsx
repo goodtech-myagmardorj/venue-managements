@@ -18,7 +18,7 @@ import { Input } from "@venue/ui/components/input"
 import { cn } from "@venue/ui/lib/utils"
 
 type LoginFormProps = React.ComponentProps<"div"> & {
-  // Бүртгүүлэх хуудасны хаяг. Admin-д бүртгэл байхгүй тул өгөхгүй.
+  // Бүртгүүлэх хуудасны хаяг. Өгөхгүй бол холбоос харагдахгүй.
   signupHref?: string
 }
 

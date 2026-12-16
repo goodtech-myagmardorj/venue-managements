@@ -3,7 +3,7 @@
 Апп хооронд хуваалцах код.
 
 - `ui` (`@venue/ui`) — shadcn component, theme, hooks, `cn`. Next-ээс хамааралгүй.
-- `shell` (`@venue/shell`) — admin, merchant хоёрын хүрээ: sidebar, header, nav, login/signup form, ComingSoon.
+- `shell` (`@venue/shell`) — admin, merchant хоёрын хүрээ: sidebar, header, nav, auth (login, signup), ComingSoon.
 
 Дараа нэмэгдэх:
 
