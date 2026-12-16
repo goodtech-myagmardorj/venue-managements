@@ -3,6 +3,11 @@
 import * as React from "react"
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
 
+// Script зөвхөн серверийн HTML-д ажиллана. Browser дээр text/plain байснаар React анхааруулга өгөхгүй.
+const themeScriptProps = {
+  type: typeof window === "undefined" ? "text/javascript" : "text/plain",
+}
+
 function ThemeProvider({
   children,
   ...props
@@ -13,6 +18,7 @@ function ThemeProvider({
       defaultTheme="system"
       enableSystem
       disableTransitionOnChange
+      scriptProps={themeScriptProps}
       {...props}
     >
       <ThemeHotkey />
