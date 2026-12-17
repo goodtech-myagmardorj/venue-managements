@@ -15,8 +15,11 @@ const eslintConfig = defineConfig([
   ]),
   {
     // ReUI-аас суулгасан бэлэн код. Гараар засвал дараагийн шинэчлэлтээр дарагдах тул
-    // зөвхөн энэ хавтсанд, зөвхөн доорх дүрмүүдийг унтраав.
-    files: ["src/components/reui/**/*.{ts,tsx}"],
+    // зөвхөн эдгээр хавтсанд, зөвхөн доорх дүрмүүдийг унтраав.
+    files: [
+      "src/components/reui/**/*.{ts,tsx}",
+      "src/components/examples/**/*.{ts,tsx}",
+    ],
     rules: {
       "react-hooks/refs": "off",
       "react-hooks/purity": "off",
